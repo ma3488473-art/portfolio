@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maran</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;600;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#070b14;
+  --bg2:#0f172a;
+  --accent:#13f3d5;
+  --accent2:#6ee7b7;
+  --accent3:#f5d20c;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Crimson Pro',serif;
+  background:linear-gradient(120deg,var(--bg1),var(--bg2));
+  background-size:400% 400%;
+  animation:bgMove 15s ease infinite;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:1rem 2.5rem;
+  background:rgba(5,10,20,.75);
+  backdrop-filter:blur(14px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:999;
+}
+
+header h3{
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+nav a{
+  margin-left:1rem;
+  font-family:'Crimson Pro',serif;
+  text-decoration:none;
+  color:var(--text);
+  padding:.5rem 1.3rem;
+  border-radius:30px;
+  transition:.4s;
+}
+
+nav a:hover{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#000;
+}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  align-items:center;
+  padding:8rem 3rem;
+  gap:3rem;
+}
+
+.hero h1:not(#highlight){
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero h1{
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#highlight{
+  background: linear-gradient(90deg, rgb(219, 219, 219), rgb(252, 165, 4));
+  background-size: 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 3s infinite linear;
+}
+
+@keyframes gradientMove{
+  0%{ background-position: 0%; }
+  100%{ background-position: 100%; }
+}
+
+.hero p{
+  margin:2rem 0;
+  font-size:1.4rem;
+  color:var(--muted);
+}
+
+.hero-buttons{
+  display:flex;
+  gap:1.5rem;
+}
+
+.btn{
+  font-family: 'Times New Roman', Times, serif;
+  padding:1rem 2.6rem;
+  border-radius:40px;
+  border:2px solid var(--accent);
+  text-decoration:none;
+  color:var(--text);
+  transition:.4s;
+}
+
+.btn:hover{
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 0 35px rgba(255,107,74,.6);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#000;
+  border:none;
+}
+
+/* ================= HERO IMAGE ================= */
+.hero-image{
+  display:flex;
+  justify-content:center;
+}
+
+.hero-image img{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid var(--accent3);
+  box-shadow:0 0 70px rgba(250,204,21,.5);
+  animation:float 4s ease-in-out infinite;
+  transition:.5s;
+}
+
+.hero-image img:hover{
+  transform:scale(1.1);
+}
+
+/* ================= SECTIONS ================= */
+section{
+  padding:6rem 3rem;
+  max-width:1300px;
+  margin:auto;
+}
+
+.section-title{
+  font-size:3rem;
+  margin-bottom:3rem;
+  position:relative;
+}
+
+.section-title::after{
+  content:'';
+  width:90px;
+  height:5px;
+  background:linear-gradient(90deg,var(--accent),var(--accent3));
+  position:absolute;
+  bottom:-14px;
+  left:0;
+}
+
+/* ================= PROJECTS ================= */
+.work-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:2.5rem;
+}
+
+.work-item{
+  background:rgba(255,255,255,.05);
+  padding:2rem;
+  border-radius:22px;
+  backdrop-filter:blur(8px);
+  transform:translateY(40px);
+  opacity:0;
+  transition:.7s ease;
+}
+
+.work-item.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.work-item:hover{
+  box-shadow:0 0 40px rgba(110,231,183,.35);
+  transform:translateY(-10px);
+}
+
+.tags span{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;
+  border:1px solid var(--accent);
+  padding:.35rem .9rem;
+  border-radius:20px;
+  margin-right:.4rem;
+}
+
+/* ================= SKILLS ================= */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:2rem;
+}
+
+.skill-card{
+  background:rgba(255,255,255,.06);
+  padding:2rem;
+  border-radius:22px;
+  backdrop-filter:blur(8px);
+  transition:.4s;
+}
+
+.skill-card:hover{
+  box-shadow:0 0 35px rgba(255,107,74,.4);
+  transform:translateY(-8px);
+}
+
+.skill-name{
+  font-family:'JetBrains Mono',monospace;
+  margin-bottom:.8rem;
+}
+
+.progress{
+  height:8px;
+  width:100%;
+  background:#1e293b;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent3));
+  animation:loadSkill 2s forwards;
+}
+
+/* ================= ABOUT ================= */
+.about{
+  background:linear-gradient(135deg,#0b1224,#111827);
+  border-radius:40px;
+}
+
+/* ================= CONTACT ================= */
+.contact{
+  text-align:center;
+}
+
+.contact a{
+  display:inline-block;
+  margin:1rem;
+  padding:1rem 2.6rem;
+  border-radius:40px;
+  border:2px solid var(--accent);
+  font-family: 'Times New Roman', Times, serif;
+  text-decoration:none;
+  color:var(--text);
+  transition:.4s;
+}
+
+.contact a:hover{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#000;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:2rem;
+  color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-16px)}
+}
+
+@keyframes gradientText{
+  from{filter:hue-rotate(0deg)}
+  to{filter:hue-rotate(40deg)}
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@keyframes loadSkill{
+  to{width:100%}
+}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+}
+
+/* ================= CERTIFICATES ================= */
+.certificate-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:2rem;
+}
+
+.certificate-card{
+  background:rgba(255,255,255,.06);
+  padding:1.5rem;
+  border-radius:20px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+  transition:.4s;
+}
+
+.certificate-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 30px rgba(255,107,74,.4);
+}
+
+.certificate-card img{
+  width:25%;
+  max-height:180px;
+  object-fit:contain;
+  border-radius:12px;
+  margin-bottom:1rem;
+  background:#fff;
+}
+
+.certificate-card h3{
+  margin:.8rem 0;
+}
+
+.certificate-card p{
+  font-size:.95rem;
+  color:var(--muted);
+}
+
+.certificate-card a{
+  display:inline-block;
+  margin-top:1rem;
+  padding:.6rem 1.5rem;
+  border-radius:30px;
+  border:2px solid var(--accent);
+  font-family: 'Times New Roman', Times, serif;
+  text-decoration:none;
+  color:var(--text);
+  transition:.3s;
+}
+
+.certificate-card a:hover{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h3>Maran</h3>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Projects</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1 id="highlight">I'm    Maran</h1>
+    <br>
+    <h1>Future
+        <br>Full Stack Developer</h1>
+    <p>I build clean, fast, and real-world software.
+    Simple UI. Strong logic.</p>
+    <div class="hero-buttons">
+      <a href="#work" class="btn btn-primary">View Work</a>
+      <a href="#contact" class="btn">Hire Me</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="assets/Image.png">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">About Me</h2>
+  <p>I am a Computer Science and Engineering student with a strong interest in development and problem-solving.
+     I enjoy learning new technologies and building simple, useful applications.</p>
+     <br>
+  <p>I am focused on improving my programming skills and gaining real-world experience through projects and internships.
+     I aim to grow as a developer and contribute to meaningful software solutions.</p>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-name">HTML / CSS</div>
+      <div class="progress"><span></span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">JavaScript</div>
+      <div class="progress"><span></span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Python</div>
+      <div class="progress"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <h2 class="section-title">Projects</h2>
+  <div class="work-grid">
+    <div class="work-item">
+      <h3>Agri AI Chatbot</h3>
+      <p>Smart agriculture Farming assistant with AI & multilingual support.</p>
+      <br>
+      <div class="tags"><span>AI</span><span>Web</span></div>
+    </div>
+    <div class="work-item">
+      <h3>Billing App</h3>
+      <p>Fast POS system for local shops.</p>
+      <br>
+      <div class="tags"><span>Android</span><span>Java</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <h2 class="section-title">Internship & Certificates</h2>
+
+  <div class="certificate-grid">
+    <div class="certificate-card">
+      <img src="assets/Internship.jpeg" alt="Internship Certificate">
+      <h3>Web Development Internship</h3>
+      <p>Completed internship focused on Full Stack Development using HTML, CSS, JavaScript and Python.</p>
+      <a href="assets/Internship.jpeg" target="_blank">View Certificate</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Let’s Talk</h2>
+  <a href="mailto:ma3488473@gmail.com">Email</a>
+  <a href="https://github.com/ma3488473-art">GitHub</a>
+</section>
+
+<footer>
+  © <span id="year"></span> - • Built with focus
+</footer>
+
+<script>
+  // Project reveal animation
+  const items = document.querySelectorAll('.work-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('show');
+    });
+  }, { threshold: 0.2 });
+  items.forEach(item => obs.observe(item));
+
+  // Footer year (auto update)
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
